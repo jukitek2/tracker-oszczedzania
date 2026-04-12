@@ -1268,6 +1268,18 @@ export default function SavingsTrackerApp() {
   }, [showControlsPanel]);
 
   useEffect(() => {
+    document.title = "Tracker oszczędzania";
+
+    let metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (!metaTheme) {
+      metaTheme = document.createElement("meta");
+      metaTheme.setAttribute("name", "theme-color");
+      document.head.appendChild(metaTheme);
+    }
+    metaTheme.setAttribute("content", "#020617");
+  }, []);
+
+  useEffect(() => {
     let isMounted = true;
 
     const fetchUsdRate = async () => {
@@ -1721,7 +1733,7 @@ export default function SavingsTrackerApp() {
       />
 
       <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(34,211,238,0.18),_transparent_22%),radial-gradient(circle_at_top_right,_rgba(168,85,247,0.16),_transparent_24%),radial-gradient(circle_at_bottom_left,_rgba(16,185,129,0.08),_transparent_28%),linear-gradient(145deg,_#020617_0%,_#081120_38%,_#0f172a_62%,_#020617_100%)] p-6 font-sans text-white">
-        <div className="relative mx-auto max-w-7xl space-y-7">
+        <div className="relative mx-auto max-w-7xl space-y-7 pb-10">
           <div className="absolute inset-x-0 top-0 -z-10 h-48 bg-[radial-gradient(circle,_rgba(34,211,238,0.10),_transparent_62%)] blur-3xl" />
 
           <section className="relative rounded-[30px] border border-white/10 bg-slate-900/45 px-6 py-5 shadow-[0_18px_50px_rgba(2,6,23,0.42)] backdrop-blur-2xl">
@@ -1895,7 +1907,7 @@ export default function SavingsTrackerApp() {
           </section>
 
           <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-            <div className="-mt-1 rounded-[24px] border border-white/10 bg-slate-900/35 px-4 py-3 shadow-[0_10px_24px_rgba(2,6,23,0.18)] backdrop-blur-xl">
+            <div className="sticky top-3 z-20 -mt-1 rounded-[24px] border border-white/10 bg-slate-900/55 px-4 py-3 shadow-[0_10px_24px_rgba(2,6,23,0.22)] backdrop-blur-xl">
               <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
                 <TabsList className="grid w-full max-w-4xl grid-cols-4 gap-4 bg-transparent p-0 shadow-none">
                   <TabsTrigger value="dashboard" className="relative flex h-11 w-full items-center justify-center rounded-2xl border-0 bg-transparent px-4 text-center text-sm font-semibold tracking-wide text-slate-400 transition-all duration-200 hover:bg-white/[0.03] hover:text-white data-[state=active]:bg-white/[0.035] data-[state=active]:text-cyan-200 data-[state=active]:shadow-none data-[state=active]:border-0 focus-visible:ring-0 focus-visible:ring-offset-0 after:absolute after:bottom-0 after:left-1/2 after:h-[2px] after:w-0 after:-translate-x-1/2 after:rounded-full after:bg-cyan-300 after:shadow-[0_0_12px_rgba(34,211,238,0.75)] after:transition-all after:duration-200 data-[state=active]:after:w-[70%]">
